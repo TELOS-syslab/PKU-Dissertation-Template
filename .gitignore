@@ -1,2 +1,48 @@
 .DS_Store
 */.DS_Store
+*~
+.*.swp
+
+# LaTeX intermediate files.
+latex.out/
+auto/
+.latexrun.db
+*.aux
+*.bbl
+*.blg
+*.dvi
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+/*.bak
+/bibexport.bib
+/rev.tex
+/abstract.txt
+
+# Generated PDFs and release artifacts. Tracked PDFs, such as the existing
+# main.pdf, remain tracked by git even when they match these patterns.
+/*.pdf
+/die.tar.gz
+
+# paper-template generated helpers.
+/code/*.tex
+/code/fmt.tex
+/fig/*.pdf
+/fig/*.eps
+/figs/*.pdf
+/figs/*.eps
+/data/**/*.pdf
+/data/*.pdf
+/data/**/*.eps
+/data/*.eps
+/data/**/*.tex
+/data/*.tex
+_minted_*/
+/_minted-p/
+/_minted_p/
+/p.synctex.gz

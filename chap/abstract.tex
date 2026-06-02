@@ -1,27 +1,19 @@
 % 中文摘要
 \begin{cabstract}
-    在\href{https://www.overleaf.com/latex/templates/2021-peking-university-master-thesis-template-iofu728-pkuthss/rwfvbkpzydpf}{北京大学硕士学位论文模板 (iofu728)} 的基础上进行了以下改进:
+    该模板由原北京大学学位论文模板 git 仓库和 paper-template git 仓库改进而来，保留中文/XeLaTeX 支持，并兼容 paper-template 的 Makefile 工作流。
+
+    可按需修改为综合考试报告、开题报告、硕士毕业论文或博士毕业论文。模板包含封面信息、摘要、目录、正文、参考文献、致谢和答辩后材料等基本结构，并支持常用的表格、算法、图片、定理环境和 BibTeX 参考文献管理。
+
+    主要特性包括:
     \begin{itemize}
-        \item 将中文模板更改为英文模板。
-        \item 将参考文献编译器从 Biber 更改为 BibTeX，避免原先的 textcite 等。
-        \item 增加学位论文答辩委员会名单、博士学位论文答辩委员会决议书、提交终版学位论文承诺书 (在模板中均由版权声明代替，需要替换你自己的文件，参考 ``afterdefense.tex'' 文件)。
-        \item 使 enumitem 支持 (1)、(a)、(i) 等格式，避免原先的 arabic, roman 等。
-        \item 增加定理类环境和证明环境，增加插入表格、算法、图片等代码。
+        \item 支持中文内容和 XeLaTeX 编译。
+        \item 使用 BibTeX 管理参考文献。
+        \item 兼容 paper-template 风格的 Makefile、辅助脚本和样式目录。
+        \item 预留学位论文答辩委员会名单、答辩委员会决议书、提交终版学位论文承诺书等材料位置，可按实际需要替换。
     \end{itemize}
 
-    \bigskip
-    \bigskip
-
-    有任何疑问、建议、反馈可以通过邮件或 iMessage 联系我: zqye@quicy.cn。
-    
-    \bigskip
-    \bigskip
-    
     其他说明:
     \begin{itemize}
-        \item 打个广告，高效使用 LaTeX 可参考:
-
-\url{https://quicy.notion.site/LaTeX-6be09d441a594bed84d59dba2b254034}
         \item TexLive 2021 以上的版本在替换带有二维码的版权声明或其他文件时，可能会报错，目前暂无解决方法。本地需使用 2020 及以下版本的 TexLive 编译，Overleaf 可以在左上角 Menu 中更改 TexLive 版本为 2020。
         \item TexLive 2018 版本可能需要注释 pkuthss.cls 文件中的 \\RequirePackage\{chngcntr\}。
     \end{itemize}
@@ -34,5 +26,5 @@
 
 % 英文摘要
 \begin{eabstract}
-English abstract.
+This template is adapted from the previous PKU thesis template git repository and the paper-template git repository. It keeps Chinese XeLaTeX support while adding compatibility with the paper-template Makefile workflow. The template can be adjusted for qualification examination reports, proposal reports, master's theses, or doctoral dissertations as needed.
 \end{eabstract}

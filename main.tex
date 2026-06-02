@@ -6,8 +6,6 @@
 % 清除临时文件
 % rm main.bbl main.blg main.toc main.out main.aux main.log chap/*.aux
 
-% 有问题可通过邮件或 iMessage 联系: zqye@quicy.cn
-
 \RequirePackage{amsthm}
 \documentclass[fontset=fandol, ugly]{pkuthss}
   % 学位论文模式  ugly    (默认打开，请保留)
@@ -18,6 +16,7 @@
   % fandol与windows效果相近，但字符库偏少，推荐使用(默认);
   % ubuntu字体效果偏差较大; 设为none时需自行配置字体集;
 \usepackage{natbib}
+\usepackage{bookmark}
 \let\openbox\relax
 \usepackage{enumitem,fancyvrb}
 \usepackage{booktabs,multirow,longtable,makecell}
@@ -96,9 +95,9 @@
 	eauthor = {Author Name},
 	studentid = {********},
 	date = {\zhdigits{2022}\ \ 年\ \ \zhnumber{5}\ \ 月},
-	school = {数学科学学院},
-	cmajor = {统计学}, 
-	emajor = {Statistics},
+	school = {计算机学院},
+	cmajor = {操作系统},
+	emajor = {Operating Systems},
 	direction = {研究方向},
 	cmentor = {XXXX\ \ 教授}, 
 	ementor = {Prof.\ XXXX},
@@ -134,7 +133,8 @@
 	% \bibliographystyle{abbrv}
 	
 	% 你也可以更改为其他 style，参考 https://www.overleaf.com/learn/latex/Bibtex_bibliography_styles
-	\bibliography{reference}
+	\bibliography{reference,p,conf}
+	\phantomsection
 	\addcontentsline{toc}{chapter}{References}
     \backmatter
     \include{chap/publications}

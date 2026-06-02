@@ -285,8 +285,8 @@
 	% This command is used to start a chapter without numbering, and correctly set
 	% up the headers and footers in the chapter.
 	\newcommand{\specialchap}[1]{%
-		\chapter*{#1}\addcontentsline{toc}{chapter}{#1}
-		\markboth{#1}{}\phantomsection%
+		\chapter*{#1}\phantomsection\addcontentsline{toc}{chapter}{#1}
+		\markboth{#1}{}%
 	}
 \fi
 
@@ -487,6 +487,12 @@
 }
 
 % Set up format of the title page (cover).
+\def\thss@pku@logo{img/pku-fig-logo.png}
+\def\thss@pku@word{img/pku-text-logo.png}
+\IfFileExists{img/pkulogo.pdf}{\def\thss@pku@logo{img/pkulogo.pdf}}{}
+\IfFileExists{img/pkulogo.png}{\def\thss@pku@logo{img/pkulogo.png}}{}
+\IfFileExists{img/pkuword.pdf}{\def\thss@pku@word{img/pkuword.pdf}}{}
+\IfFileExists{img/pkuword.png}{\def\thss@pku@word{img/pkuword.png}}{}
 \newcommand{\maketitle@normal}{%
 	\thss@int@pdfmark{\titlepagename}{titlepage}
 	% Make the title page centered.
@@ -494,11 +500,11 @@
 		% Emblem and inscription of the university, and type of thesis.
 		{%
 			\ifthss@opt@ugly%
-				\zihao{-0}\includegraphics[height = 1.9em]{pkulogo}\hspace{0.3em}%
-				\raisebox{0.32em}{\includegraphics[height = 1.3em]{pkuword}}\\[0.5em]
+				\zihao{-0}\includegraphics[height = 1.9em]{\thss@pku@logo}\hspace{0.3em}%
+				\raisebox{0.32em}{\includegraphics[height = 1.3em]{\thss@pku@word}}\\[0.5em]
 			\else%
-				\zihao{1}\includegraphics[height = 2.4em]{pkulogo}\hspace{0.4em}%
-				\raisebox{0.4em}{\includegraphics[height = 1.6em]{pkuword}}\\[0.8em]
+				\zihao{1}\includegraphics[height = 2.4em]{\thss@pku@logo}\hspace{0.4em}%
+				\raisebox{0.4em}{\includegraphics[height = 1.6em]{\thss@pku@word}}\\[0.8em]
 			\fi%
 			{\heiti\ifx\thesiscover\empty{\cthesisname}\else{\thesiscover}\fi}%
 		}
