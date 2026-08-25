@@ -165,8 +165,14 @@ def main():
         task_commit = LaTeXCommit(db, task_latex, args.output)
         task_bibtex = BibTeX(db, task_latex, args.bibtex_cmd, args.bibtex_args,
                              args.nowarns, args.obj_dir)
-        tasks = [task_latex, task_commit, task_bibtex]
+        # Stabilize all intermediate files first, then unconditionally commit
+        # the final user-facing PDF.  Treating the commit as another cached
+        # task can leave an early PDF in place when a later LaTeX pass updates
+        # the object-directory PDF (for example, after creating main.toc).
+        tasks = [task_latex, task_bibtex]
         stable = run_tasks(tasks, args.max_iterations)
+        task_commit.run()
+        tasks.append(task_commit)
 
         # Print final task output and gather exit status
         status = 0
@@ -781,6 +787,21 @@ class LaTeX(Task):
 
         jobname, outname = self.__parse_jobname(stdout)
         inputs, outputs = self.__parse_recorder(jobname)
+
+        # A generated file that did not exist at the start of this pass (for
+        # example, main.toc) is absent from the recorder's INPUT entries, even
+        # though it appears in OUTPUT and will be read by the next pass.  If we
+        # only hash the recorded files, this pass therefore looks stable and
+        # latexrun exits with an empty table of contents.  Force another pass
+        # when TeX reported a missing file that this same pass then generated.
+        missing_files = [
+            match.group(1).strip('"')
+            for match in re.finditer(r'^No file (.+)\.$', stdout, re.MULTILINE)
+        ]
+        output_basenames = {os.path.basename(path) for path in outputs}
+        if any(os.path.basename(path) in output_basenames
+               for path in missing_files):
+            self._input('unstable')
 
         # LaTeX overwrites its own inputs.  Mark its output files as
         # clobbered before we hash its input files.
