@@ -13,7 +13,7 @@ ODGS := $(patsubst %.odg,%.pdf,$(wildcard fig/*.odg))
 
 rwildcard = $(foreach d,$(wildcard $1*),$(call rwildcard,$d/,$2)) $(filter $(subst *,%,$2),$(wildcard $1$2))
 PLOT := $(patsubst %.gp,%.tex,$(call rwildcard,data/,*.gp))
-DEPS := $(CODE_TEX) $(FIGS) $(ODGS) $(PLOT)
+DEPS := code/fmt.tex $(CODE_TEX) $(FIGS) $(ODGS) $(PLOT)
 LTEX := --latex-cmd="$(LATEX)" --latex-args="-synctex=1 -interaction=nonstopmode -shell-escape"
 BTEX := --bibtex-cmd="$(BIBTEX)" --bibtex-args="-min-crossrefs=99"
 
